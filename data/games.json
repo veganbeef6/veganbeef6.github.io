@@ -9,6 +9,34 @@
   },
   "games": [
     {
+      "slug": "cube-smasher",
+      "title": "Cube Smasher: 3D Color Shooter",
+      "pkg": "com.vb.cube.smasher.color.shooter",
+      "status": "soon",
+      "genre": "puzzle",
+      "kind": "Color shooter puzzle",
+      "installs": 0,
+      "accent": "#FF5A4E",
+      "tagline": "Tap color shooters and smash a 3D cube model, layer by layer. So satisfying!",
+      "intro": "A satisfying color shooter puzzle where cute octopus shooters blast a 3D cube model apart, one glossy cube at a time. Tap a shooter, watch it hop into a slot and fire a stream of balls at every cube of its own color.",
+      "how": [
+        "Tap the front shooter of a line to send it into a free slot.",
+        "It fires at the cubes of its color that face you, one ball for every cube.",
+        "Colors hidden inside appear as the outer cubes are smashed.",
+        "Drag to spin the 3D model and bring new cubes into view.",
+        "Clear every cube to finish the level."
+      ],
+      "highlights": [
+        "Glossy 3D voxel models built in layers: fruit, animals, sweets and toys",
+        "Cute octopus shooters that cheer, aim and recoil",
+        "A real puzzle in every level: five slots, so plan the order",
+        "Boosters: Magnet, Shuffle, Extra Slot, Hammer and Kick-back",
+        "A 2x button makes every shooter fire twice as fast",
+        "Soft pop sounds and light haptics for every smash"
+      ],
+      "money": "Free to play. Contains ads."
+    },
+    {
       "slug": "pixel-snake-flow",
       "title": "Pixel Snake Flow: Art Puzzle",
       "pkg": "com.vb.pixal.flow.snake.game",
