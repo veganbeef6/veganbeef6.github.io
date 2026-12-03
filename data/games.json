@@ -9,34 +9,6 @@
   },
   "games": [
     {
-      "slug": "tidy-up-games",
-      "title": "Tidy Up Games: Messy Room Sort",
-      "pkg": "com.vb.tidy.up.messy.room.sort",
-      "status": "soon",
-      "genre": "puzzle",
-      "kind": "Cozy room sort puzzle",
-      "installs": 0,
-      "accent": "#E8923A",
-      "tagline": "Tidy up messy rooms, one cozy pile at a time.",
-      "intro": "A cozy room sort puzzle: every room is a pile of everyday things on shelves, tables and floors. Tap what is on top, fill each order box with the things it asks for, and watch a messy room turn into a clean one.",
-      "how": [
-        "Tap an item to pick it up. Items on top come first, so look for what is free.",
-        "Fill each order box with the things it asks for: books with books, cups with cups.",
-        "Keep an eye on the tray: when it is full, the level is lost.",
-        "Pinch and drag to look around bigger rooms and find hidden items.",
-        "Clear the whole room to win."
-      ],
-      "highlights": [
-        "Hand-painted cozy rooms: a study, bedroom, kitchen, bathroom, kids' room, living room, laundry, garage, attic and office",
-        "Hundreds of colorful everyday things to find and sort",
-        "Surprises in the mess: dusty things, a locked cabinet and its key, a sleeping cat, a blanket over a pile",
-        "Boosters: Hint, Undo and Grab, plus Fill and an extra tray slot",
-        "Daily gift, lucky wheel, Mega Box and an album of everything you tidy",
-        "Soft sounds and gentle music, and no timer rushing you"
-      ],
-      "money": "Free to play. Contains ads and in-app purchases."
-    },
-    {
       "slug": "cube-smasher",
       "title": "Cube Smasher: 3D Color Shooter",
       "pkg": "com.vb.cube.smasher.color.shooter",
@@ -91,6 +63,35 @@
         "A new world every level: a snake terrarium, candy land, a frosty valley, an ocean reef and a toy box"
       ],
       "money": "Free to play. Contains ads."
+    },
+    {
+      "slug": "tidy-up-games",
+      "title": "Tidy Up Games: Messy Room Sort",
+      "pkg": "com.vb.tidy.up.messy.room.sort",
+      "status": "live",
+      "genre": "puzzle",
+      "kind": "Cozy room sort puzzle",
+      "released": "2026-12-02",
+      "installs": 0,
+      "accent": "#E8923A",
+      "tagline": "Tidy up messy rooms, one cozy pile at a time.",
+      "intro": "A cozy room sort puzzle: every room is a pile of everyday things on shelves, tables and floors. Tap what is on top, fill each order box with the things it asks for, and watch a messy room turn into a clean one.",
+      "how": [
+        "Tap an item to pick it up. Items on top come first, so look for what is free.",
+        "Fill each order box with the things it asks for: books with books, cups with cups.",
+        "Keep an eye on the tray: when it is full, the level is lost.",
+        "Pinch and drag to look around bigger rooms and find hidden items.",
+        "Clear the whole room to win."
+      ],
+      "highlights": [
+        "Hand-painted cozy rooms: a study, bedroom, kitchen, bathroom, kids' room, living room, laundry, garage, attic and office",
+        "Hundreds of colorful everyday things to find and sort",
+        "Surprises in the mess: dusty things, a locked cabinet and its key, a sleeping cat, a blanket over a pile",
+        "Boosters: Hint, Undo and Grab, plus Fill and an extra tray slot",
+        "Daily gift, lucky wheel, Mega Box and an album of everything you tidy",
+        "Soft sounds and gentle music, and no timer rushing you"
+      ],
+      "money": "Free to play. Contains ads and in-app purchases."
     },
     {
       "slug": "paper-pour",
