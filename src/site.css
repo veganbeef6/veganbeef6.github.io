@@ -301,3 +301,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .tiles.is-more .tile-kind { padding-left: 0; min-height: 0; }
   .year { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 }
+.badges { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.badge-apple { margin: 2px 0 0; }
+.badge-apple img { width: auto; height: 54px; }

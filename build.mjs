@@ -17,6 +17,10 @@ const ASSET_V = Date.now().toString(36);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const live = games.filter((g) => g.status === 'live');
 const play = (g) => `https://play.google.com/store/apps/details?id=${g.pkg}`;
+const appBadgeFile = fs.existsSync(path.join(OUT, 'assets', 'brand', 'app-store-badge.svg'));
+const appBadge = (g) => appBadgeFile
+  ? `<a class="badge badge-apple" href="${g.appStore}"><img src="/assets/brand/app-store-badge.svg" width="120" height="40" alt="Download on the App Store"></a>`
+  : `<a class="btn" href="${g.appStore}">Download on the App Store</a>`;
 const hasLoop = (g) => fs.existsSync(path.join(OUT, 'media', g.slug, 'loop.mp4'));
 const isWide = (g) => media[g.slug].w > media[g.slug].h;
 const monthYear = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -95,9 +99,9 @@ const header = (current = '') => {
 const footer = () => `<footer class="foot"><div class="wrap foot-in">
   <div class="foot-top">
     <a class="brand" href="/" aria-label="VeganBeef home">${vb('')}<span style="color:#fff">VeganBeef</span></a>
-    <nav aria-label="Footer"><a href="/#games">Games</a><a href="/support/">Support</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of service</a><a href="${site.playDeveloper}">Google Play</a><a href="${site.youtube}">YouTube</a></nav>
+    <nav aria-label="Footer"><a href="/#games">Games</a><a href="/support/">Support</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of service</a><a href="${site.playDeveloper}">Google Play</a><a href="${site.appStoreDeveloper}">App Store</a><a href="${site.youtube}">YouTube</a></nav>
   </div>
-  <small>© ${new Date().getFullYear()} VeganBeef, a brand of ASGames: ASGames (sole proprietorship of Ali Shehroz, NTN 4827053-7) and ASGAMES (SMC-PRIVATE) LIMITED (CUIN 0368882). House Number 19, Hassan Street Number 1, Defence Road, New Lalazar, Rawalpindi, Pakistan. Google Play and the Google Play logo are trademarks of Google LLC.</small>
+  <small>© ${new Date().getFullYear()} VeganBeef, a brand of ASGames: ASGames (sole proprietorship of Ali Shehroz, NTN 4827053-7) and ASGAMES (SMC-PRIVATE) LIMITED (CUIN 0368882). House Number 19, Hassan Street Number 1, Defence Road, New Lalazar, Rawalpindi, Pakistan. Google Play and the Google Play logo are trademarks of Google LLC. Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</small>
 </div></footer>`;
 
 function page({ urlPath, title, desc, og = '/assets/brand/og.jpg', body, current, jsonld, robots }) {
@@ -170,7 +174,7 @@ function home() {
     <div class="hero-copy">
       <p class="eyebrow">Free-to-play mobile games</p>
       <h1 aria-label="No beef. Just games."><span class="die die-1" data-t="NO BEEF." aria-hidden="true">NO BEEF.</span><span class="die die-2" data-t="JUST" aria-hidden="true">JUST</span><span class="die die-3" data-t="GAMES." aria-hidden="true">GAMES.</span></h1>
-      <p class="hero-lead">Lots of games in lots of flavors: color sorts, logic and word puzzles, physics smashers, castle battles, racing and driving. All free to play on Google Play.</p>
+      <p class="hero-lead">Lots of games in lots of flavors: color sorts, logic and word puzzles, physics smashers, castle battles, racing and driving. All free to play on Google Play, and our first game for iPhone and iPad is on the App Store.</p>
       <div class="hero-cta"><a class="btn" href="#games">See the games</a><a class="btn btn-white" href="${site.playDeveloper}">Open Google Play</a></div>
       <p class="hero-hint" aria-live="polite">Our logo has two buttons. <b class="red">Red</b> shuffles the stickers. <b>Yellow</b> picks your next game.</p>
     </div>
@@ -215,7 +219,7 @@ function home() {
       <li>Build your fortress from timber to stone and iron</li>
       <li>Climb the leagues and beat each king at his own gate</li>
     </ul>
-    <div class="hero-cta" style="margin-top:8px"><a class="btn btn-red" href="/games/${rocket.slug}/">See the game</a><a class="btn btn-white" href="${play(rocket)}">Get it on Google Play</a></div>
+    <div class="hero-cta" style="margin-top:8px"><a class="btn btn-red" href="/games/${rocket.slug}/">See the game</a><a class="btn btn-white" href="${play(rocket)}">Get it on Google Play</a>${rocket.appStore ? `<a class="btn btn-white" href="${rocket.appStore}">Download on the App Store</a>` : ''}</div>
   </div>
 </div></section>
 <section class="sec" id="studio"><div class="wrap studio-grid">
@@ -241,9 +245,9 @@ function home() {
   return page({
     urlPath: '/',
     title: 'VeganBeef Games',
-    desc: `VeganBeef is a mobile game studio in ${site.city}, making free-to-play puzzle, word, action, racing and driving games for Android.`,
+    desc: `VeganBeef is a mobile game studio in ${site.city}, making free-to-play puzzle, word, action, racing and driving games for Android, iPhone and iPad.`,
     body,
-    jsonld: { '@context': 'https://schema.org', '@type': 'Organization', name: 'VeganBeef', legalName: 'ASGAMES', url: site.url + '/', logo: site.url + '/assets/brand/apple-touch-icon.png', email: site.email, address: { '@type': 'PostalAddress', addressCountry: 'PK' }, sameAs: [site.playDeveloper, site.youtube] },
+    jsonld: { '@context': 'https://schema.org', '@type': 'Organization', name: 'VeganBeef', legalName: 'ASGAMES', url: site.url + '/', logo: site.url + '/assets/brand/apple-touch-icon.png', email: site.email, address: { '@type': 'PostalAddress', addressCountry: 'PK' }, sameAs: [site.playDeveloper, site.appStoreDeveloper, site.youtube] },
   });
 }
 
@@ -256,9 +260,9 @@ function gamePage(g) {
     : `<img src="/media/${g.slug}/shot1.webp" width="${m.w}" height="${m.h}" alt="${esc(g.title)} screenshot">`;
   const trailer = g.youtube ? `<a class="play" href="https://www.youtube.com/watch?v=${g.youtube}" data-yt="${g.youtube}" data-title="${esc(g.title)} trailer" aria-label="Play the ${esc(g.title)} trailer with sound"><span></span></a><span class="play-label">Watch with sound</span>` : '';
   const cta = g.status === 'live'
-    ? `<a class="badge" href="${play(g)}"><img src="/assets/brand/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"></a>`
+    ? `<div class="badges"><a class="badge" href="${play(g)}"><img src="/assets/brand/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"></a>${g.appStore ? appBadge(g) : ''}</div>`
     : '<span class="soon">Coming soon to Google Play</span>';
-  const facts = [g.released ? `Released ${monthYear(g.released)}` : null, 'Android', 'Free to play'].filter(Boolean);
+  const facts = [g.released ? `Released ${monthYear(g.released)}` : null, g.appStore ? 'Android, iPhone and iPad' : 'Android', 'Free to play'].filter(Boolean);
   const others = games.filter((o) => o.slug !== g.slug);
   const related = [...others.filter((o) => o.genre === g.genre), ...others.filter((o) => o.genre !== g.genre)].slice(0, 4);
 
@@ -304,7 +308,7 @@ function gamePage(g) {
     current: 'games',
     jsonld: {
       '@context': 'https://schema.org', '@type': 'MobileApplication', name: g.title, description: g.tagline,
-      operatingSystem: 'ANDROID', applicationCategory: 'GameApplication', image: `${site.url}/media/${g.slug}/og.jpg`,
+      operatingSystem: g.appStore ? 'ANDROID, IOS' : 'ANDROID', applicationCategory: 'GameApplication', image: `${site.url}/media/${g.slug}/og.jpg`,
       author: { '@type': 'Organization', name: 'VeganBeef', url: site.url + '/' },
       ...(g.status === 'live' ? { installUrl: play(g), offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } } : {}),
     },

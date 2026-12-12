@@ -5,6 +5,7 @@
     "email": "contact@asgamesstudio.com",
     "city": "Pakistan",
     "playDeveloper": "https://play.google.com/store/apps/developer?id=VeganBeef",
+    "appStoreDeveloper": "https://apps.apple.com/developer/ali-shehroz/id6842632571",
     "youtube": "https://www.youtube.com/@veganbeef7565"
   },
   "games": [
@@ -302,6 +303,7 @@
       "slug": "rocket-kingdoms",
       "title": "Rocket Kingdoms: Castle Siege",
       "pkg": "com.veganbeef.rocketkingdoms",
+      "appStore": "https://apps.apple.com/app/rocket-kingdoms-castle-siege/id6842632569",
       "status": "live",
       "genre": "action",
       "kind": "Turn-based castle battler",
