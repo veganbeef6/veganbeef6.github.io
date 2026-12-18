@@ -10,8 +10,8 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const { site, games } = JSON.parse(read('data/games.json'));
 const media = JSON.parse(read('data/media.json'));
 const logo = JSON.parse(read('data/logo-paths.json'));
-const POLICY_DATE = '22 November 2026';
-const TERMS_DATE = '22 November 2026';
+const POLICY_DATE = '18 December 2026';
+const TERMS_DATE = '18 December 2026';
 const ASSET_V = Date.now().toString(36);
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -101,7 +101,7 @@ const footer = () => `<footer class="foot"><div class="wrap foot-in">
     <a class="brand" href="/" aria-label="VeganBeef home">${vb('')}<span style="color:#fff">VeganBeef</span></a>
     <nav aria-label="Footer"><a href="/#games">Games</a><a href="/support/">Support</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of service</a><a href="${site.playDeveloper}">Google Play</a><a href="${site.appStoreDeveloper}">App Store</a><a href="${site.youtube}">YouTube</a></nav>
   </div>
-  <small>© ${new Date().getFullYear()} VeganBeef, a brand of ASGames: ASGames (sole proprietorship of Ali Shehroz, NTN 4827053-7) and ASGAMES (SMC-PRIVATE) LIMITED (CUIN 0368882). House Number 19, Hassan Street Number 1, Defence Road, New Lalazar, Rawalpindi, Pakistan. Google Play and the Google Play logo are trademarks of Google LLC. Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</small>
+  <small>© ${new Date().getFullYear()} ASGAMES (SMC-PRIVATE) LIMITED. VeganBeef is its games brand. SECP CUIN 0368882, NTN K722624, D-U-N-S 312363741. House Number 19, Hassan Street, Defence Road, New Lalazar, Rawalpindi 46000, Punjab, Pakistan. Google Play and the Google Play logo are trademarks of Google LLC. Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</small>
 </div></footer>`;
 
 function page({ urlPath, title, desc, og = '/assets/brand/og.jpg', body, current, jsonld, robots }) {
@@ -226,7 +226,7 @@ function home() {
   <div class="studio-copy">
     <h2>Yes, the name is a contradiction.</h2>
     <p>So is a relaxing game about firing cannons at jam jars.</p>
-    <p>VeganBeef is a mobile game studio in ${esc(site.city)}, and the games brand of ASGAMES. We make games you can pick up for a few minutes and put down happy: short levels, bright art and something satisfying happening all the time.</p>
+    <p>VeganBeef is a mobile game studio in ${esc(site.city)}, and the games brand of ASGAMES (SMC-PRIVATE) LIMITED. We make games you can pick up for a few minutes and put down happy: short levels, bright art and something satisfying happening all the time.</p>
     <p>We started with racing and driving games. Today we make puzzles of every kind, word games and action games too, and there is always another one on the way.</p>
   </div>
   <div class="years">${years}</div>
@@ -247,7 +247,7 @@ function home() {
     title: 'VeganBeef Games',
     desc: `VeganBeef is a mobile game studio in ${site.city}, making free-to-play puzzle, word, action, racing and driving games for Android, iPhone and iPad.`,
     body,
-    jsonld: { '@context': 'https://schema.org', '@type': 'Organization', name: 'VeganBeef', legalName: 'ASGAMES', url: site.url + '/', logo: site.url + '/assets/brand/apple-touch-icon.png', email: site.email, address: { '@type': 'PostalAddress', addressCountry: 'PK' }, sameAs: [site.playDeveloper, site.appStoreDeveloper, site.youtube] },
+    jsonld: { '@context': 'https://schema.org', '@type': 'Organization', name: 'VeganBeef', legalName: 'ASGAMES (SMC-PRIVATE) LIMITED', duns: '312363741', url: site.url + '/', logo: site.url + '/assets/brand/apple-touch-icon.png', email: site.email, address: { '@type': 'PostalAddress', addressCountry: 'PK' }, sameAs: [site.playDeveloper, site.appStoreDeveloper, site.youtube] },
   });
 }
 
