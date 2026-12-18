@@ -10,6 +10,34 @@
   },
   "games": [
     {
+      "slug": "gas-station",
+      "title": "Gas Station: Idle Tycoon Games",
+      "pkg": "com.vb.gas.station.idle.tycoon",
+      "status": "soon",
+      "genre": "sim",
+      "kind": "Idle tycoon",
+      "installs": 0,
+      "accent": "#FBA900",
+      "tagline": "Run a Wild West gas station, car wash and diner, and grow a dusty roadside stop into a business empire.",
+      "intro": "An idle tycoon on a Wild West roadside. Your uncle Walt left you a broken-down gas station in Cactus Flats: fuel up cars and trucks, open a car wash and a diner, and grow a tiny stop into the busiest business on the highway. It keeps earning while you are away.",
+      "how": [
+        "Tap a customer's cash to collect it, then spend it on upgrades.",
+        "Level up the gas station, the car wash and the diner to serve more customers.",
+        "Hire helpers for every building: their crates drop in from the sky.",
+        "Finish Walt's lists of tasks and raise your Star Level to open new buildings and roads.",
+        "Come back later and collect what your crew earned while you were away."
+      ],
+      "highlights": [
+        "A bright, hand-painted Wild West roadside with cars, pickups and big trucks",
+        "Three businesses to run: a gas station, a car wash and a diner",
+        "A crew to hire: Sam runs the pumps, Pete keeps the fuel flowing, Benny scrubs the cars and Rosa runs the kitchen",
+        "Dozens of upgrades, muddy roads to pave and a new chapter with every list of tasks",
+        "A story told in comic panels, with a pushy rival and his own fuel chain",
+        "A Garage of collectible cards, double income boosts and earnings that pile up while you are away"
+      ],
+      "money": "Free to play. Contains ads and optional in-app purchases."
+    },
+    {
       "slug": "cube-smasher",
       "title": "Cube Smasher: 3D Color Shooter",
       "pkg": "com.vb.cube.smasher.color.shooter",
