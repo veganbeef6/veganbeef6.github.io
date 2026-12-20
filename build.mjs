@@ -10,13 +10,16 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const { site, games } = JSON.parse(read('data/games.json'));
 const media = JSON.parse(read('data/media.json'));
 const logo = JSON.parse(read('data/logo-paths.json'));
-const POLICY_DATE = '18 December 2026';
+const POLICY_DATE = '20 December 2026';
 const TERMS_DATE = '18 December 2026';
 const ASSET_V = Date.now().toString(36);
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const live = games.filter((g) => g.status === 'live');
 const play = (g) => `https://play.google.com/store/apps/details?id=${g.pkg}`;
+// A game is on Google Play unless games.json says "play": false (an App Store only game).
+const onPlay = (g) => g.play !== false;
+const platforms = (g) => (onPlay(g) ? (g.appStore ? 'Android, iPhone and iPad' : 'Android') : 'iPhone');
 const appBadgeFile = fs.existsSync(path.join(OUT, 'assets', 'brand', 'app-store-badge.svg'));
 const appBadge = (g) => appBadgeFile
   ? `<a class="badge badge-apple" href="${g.appStore}"><img src="/assets/brand/app-store-badge.svg" width="120" height="40" alt="Download on the App Store"></a>`
@@ -65,7 +68,7 @@ const vb = (label = '') => {
 };
 
 // What we make, for the band under the hero. Words only: no counts.
-const CATEGORIES = ['Party games', 'Color sorts', 'Logic puzzles', 'Word games', 'Block puzzles', 'Physics smash', 'Castle battles', 'Traffic puzzles', 'Racing', 'Truck driving'];
+const CATEGORIES = ['Party games', 'Color sorts', 'Logic puzzles', 'Word games', 'Block puzzles', 'Physics smash', 'Castle battles', 'Idle tycoons', 'Traffic puzzles', 'Racing', 'Truck driving'];
 
 const icon = (g, cls = '') => `<span class="sticker ${cls}" style="display:block"><img src="/media/${g.slug}/icon.webp" width="384" height="384" alt="" loading="lazy" decoding="async"></span>`;
 
@@ -163,7 +166,7 @@ function home() {
   }).join('\n      ');
 
   const groups = [
-    ['2026', live.filter((g) => year(g) === '2026').concat(games.filter((g) => g.status === 'soon')), 'Puzzles of every kind, and a castle war'],
+    ['2026', live.filter((g) => year(g) === '2026').concat(games.filter((g) => g.status === 'soon')), 'Puzzles of every kind, a castle war and an idle tycoon'],
     ['2023', live.filter((g) => year(g) === '2023'), 'Heavy trucks, offroad'],
     ['2022', live.filter((g) => year(g) === '2022'), 'Where it started: racing'],
   ];
@@ -174,7 +177,7 @@ function home() {
     <div class="hero-copy">
       <p class="eyebrow">Free-to-play mobile games</p>
       <h1 aria-label="No beef. Just games."><span class="die die-1" data-t="NO BEEF." aria-hidden="true">NO BEEF.</span><span class="die die-2" data-t="JUST" aria-hidden="true">JUST</span><span class="die die-3" data-t="GAMES." aria-hidden="true">GAMES.</span></h1>
-      <p class="hero-lead">Lots of games in lots of flavors: color sorts, logic and word puzzles, physics smashers, castle battles, racing and driving. All free to play on Google Play, and our first game for iPhone and iPad is on the App Store.</p>
+      <p class="hero-lead">Lots of games in lots of flavors: color sorts, logic and word puzzles, physics smashers, castle battles, idle tycoons, racing and driving. All free to play, on Google Play and the App Store.</p>
       <div class="hero-cta"><a class="btn" href="#games">See the games</a><a class="btn btn-white" href="${site.playDeveloper}">Open Google Play</a></div>
       <p class="hero-hint" aria-live="polite">Our logo has two buttons. <b class="red">Red</b> shuffles the stickers. <b>Yellow</b> picks your next game.</p>
     </div>
@@ -260,9 +263,9 @@ function gamePage(g) {
     : `<img src="/media/${g.slug}/shot1.webp" width="${m.w}" height="${m.h}" alt="${esc(g.title)} screenshot">`;
   const trailer = g.youtube ? `<a class="play" href="https://www.youtube.com/watch?v=${g.youtube}" data-yt="${g.youtube}" data-title="${esc(g.title)} trailer" aria-label="Play the ${esc(g.title)} trailer with sound"><span></span></a><span class="play-label">Watch with sound</span>` : '';
   const cta = g.status === 'live'
-    ? `<div class="badges"><a class="badge" href="${play(g)}"><img src="/assets/brand/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"></a>${g.appStore ? appBadge(g) : ''}</div>`
+    ? `<div class="badges">${onPlay(g) ? `<a class="badge" href="${play(g)}"><img src="/assets/brand/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"></a>` : ''}${g.appStore ? appBadge(g) : ''}</div>`
     : '<span class="soon">Coming soon to Google Play</span>';
-  const facts = [g.released ? `Released ${monthYear(g.released)}` : null, g.appStore ? 'Android, iPhone and iPad' : 'Android', 'Free to play'].filter(Boolean);
+  const facts = [g.released ? `Released ${monthYear(g.released)}` : null, platforms(g), 'Free to play'].filter(Boolean);
   const others = games.filter((o) => o.slug !== g.slug);
   const related = [...others.filter((o) => o.genre === g.genre), ...others.filter((o) => o.genre !== g.genre)].slice(0, 4);
 
@@ -308,9 +311,9 @@ function gamePage(g) {
     current: 'games',
     jsonld: {
       '@context': 'https://schema.org', '@type': 'MobileApplication', name: g.title, description: g.tagline,
-      operatingSystem: g.appStore ? 'ANDROID, IOS' : 'ANDROID', applicationCategory: 'GameApplication', image: `${site.url}/media/${g.slug}/og.jpg`,
+      operatingSystem: onPlay(g) ? (g.appStore ? 'ANDROID, IOS' : 'ANDROID') : 'IOS', applicationCategory: 'GameApplication', image: `${site.url}/media/${g.slug}/og.jpg`,
       author: { '@type': 'Organization', name: 'VeganBeef', url: site.url + '/' },
-      ...(g.status === 'live' ? { installUrl: play(g), offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } } : {}),
+      ...(g.status === 'live' ? { installUrl: onPlay(g) ? play(g) : g.appStore, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } } : {}),
     },
   });
 }
