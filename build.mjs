@@ -10,7 +10,7 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const { site, games } = JSON.parse(read('data/games.json'));
 const media = JSON.parse(read('data/media.json'));
 const logo = JSON.parse(read('data/logo-paths.json'));
-const POLICY_DATE = '20 December 2026';
+const POLICY_DATE = '24 December 2026';
 const TERMS_DATE = '18 December 2026';
 const ASSET_V = Date.now().toString(36);
 
