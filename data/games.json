@@ -14,7 +14,7 @@
       "title": "Gas Station: Idle Tycoon Games",
       "pkg": "com.vb.gas.station.idle.tycoon",
       "appStore": "https://apps.apple.com/app/gas-station-idle-tycoon-games/id6849056900",
-      "play": false,
+      "ipad": false,
       "status": "live",
       "genre": "sim",
       "kind": "Idle tycoon",

@@ -18,8 +18,10 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const live = games.filter((g) => g.status === 'live');
 const play = (g) => `https://play.google.com/store/apps/details?id=${g.pkg}`;
 // A game is on Google Play unless games.json says "play": false (an App Store only game).
+// "ipad": false marks an iPhone-only App Store game.
 const onPlay = (g) => g.play !== false;
-const platforms = (g) => (onPlay(g) ? (g.appStore ? 'Android, iPhone and iPad' : 'Android') : 'iPhone');
+const apple = (g) => (g.ipad === false ? 'iPhone' : 'iPhone and iPad');
+const platforms = (g) => (onPlay(g) ? (g.appStore ? (g.ipad === false ? 'Android and iPhone' : 'Android, iPhone and iPad') : 'Android') : apple(g));
 const appBadgeFile = fs.existsSync(path.join(OUT, 'assets', 'brand', 'app-store-badge.svg'));
 const appBadge = (g) => appBadgeFile
   ? `<a class="badge badge-apple" href="${g.appStore}"><img src="/assets/brand/app-store-badge.svg" width="120" height="40" alt="Download on the App Store"></a>`
