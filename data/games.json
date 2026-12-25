@@ -524,25 +524,29 @@
       "pkg": "com.vb.color.arrow.escape.puzzle",
       "status": "live",
       "genre": "puzzle",
-      "kind": "Arrow logic puzzle",
+      "kind": "Arrow puzzle with a story",
       "released": "2026-06-16",
       "installs": 710,
-      "accent": "#0E9FB8",
-      "tagline": "Clear arrows, solve tricky puzzles, and master every challenging level!",
-      "intro": "Tap and clear arrows in the correct order, unlock blocked paths and solve puzzles that test your thinking.",
+      "accent": "#22706B",
+      "tagline": "Tap arrows out of the maze and follow a lost journal through an old temple.",
+      "intro": "Mira's grandfather went into the Temple of a Thousand Arrows and never came back. All she has is his journal. Tap the arrows out of every maze in the right order, open the next door of the temple and bring her one step closer to him.",
       "how": [
-        "Tap arrows to move them in their indicated direction.",
-        "Only arrows with a clear path can be removed.",
-        "Plan your moves carefully.",
-        "Clear all arrows to complete the level."
+        "Tap an arrow and it flies out the way it points.",
+        "An arrow can only escape when its way is free.",
+        "If another arrow is in its way, it bumps back and costs you a heart.",
+        "Clear every arrow before the torch burns down."
       ],
       "highlights": [
-        "Hundreds of logic levels",
-        "New mechanics as the challenge grows",
-        "Smooth controls and satisfying animations",
-        "Easy to learn, difficult to master"
+        "Picture mazes shaped like a duck, a starfish, an octopus, a deer, a butterfly and many more",
+        "A story in painted comics, with Grandpa's torn pages hidden under the arrows",
+        "Temple wings to explore, from the jungle gate to drowned halls and bridges above the clouds",
+        "Relics for your journal, each with a note from Grandpa",
+        "The Lantern, the Map, the Chisel and the Staff help when you want them",
+        "A daily race, daily gifts and a free spin",
+        "Big mazes you can zoom in and slide around"
       ],
-      "money": "Free to play. Contains ads."
+      "note": "On iPhone the game will be called Temple of a Thousand Arrows. It is coming soon to the App Store.",
+      "money": "Free to play. Contains ads and optional in-app purchases, including the Temple Pass, an optional subscription that renews until you cancel it."
     },
     {
       "slug": "indian-truck-simulator",
